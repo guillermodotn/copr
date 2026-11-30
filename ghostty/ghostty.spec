@@ -33,6 +33,15 @@ BuildRequires:  zlib-ng-compat-devel
 Requires:       gtk4-layer-shell
 Requires:       hicolor-icon-theme
 
+# libghostty-vt.a is a "fat" static archive whose members are named after
+# their full Zig cache path (e.g. src/.zig-cache/o/<hash>/base64.o) instead
+# of a plain basename. GNU strip extracts archive members into a scratch
+# directory next to the archive before re-assembling it, but it does not
+# recreate the member's embedded subdirectories, so stripping LTO sections
+# from it fails with "No such file or directory". The archive is already
+# built with -Doptimize=ReleaseFast, so skip this policy step.
+%undefine __brp_strip_lto
+
 %description
 %{summary}.
 
@@ -58,6 +67,8 @@ DESTDIR=%{buildroot} ../zig-0.17.0/zig build \
     -Dpie=true \
     -Demit-docs
 
+sed -i "s|%{buildroot}||g" %{buildroot}%{_datadir}/pkgconfig/libghostty-vt*.pc
+
 %if 0%{?fedora} >= 42
 rm -f "%{buildroot}%{_datadir}/terminfo/g/ghostty"
 %endif
@@ -80,16 +91,18 @@ rm -f "%{buildroot}%{_datadir}/terminfo/g/ghostty"
 %{_datadir}/metainfo/com.mitchellh.ghostty.metainfo.xml
 %{_datadir}/nautilus-python/extensions/ghostty.py
 %{_datadir}/nvim/site/*/ghostty.vim
-%{_datadir}/pkgconfig/libghostty-vt.pc
 %{_datadir}/systemd/user/app-com.mitchellh.ghostty.service
+%{_datadir}/terminfo/x/xterm-ghostty
 %{_datadir}/vim/vimfiles/*/ghostty.vim
 %{_datadir}/zsh/site-functions/_ghostty
 
 %{_includedir}/ghostty
+%{_libdir}/libghostty-vt.a
 %{_libdir}/libghostty-vt.so
 %{_libdir}/libghostty-vt.so.0
 %{_libdir}/libghostty-vt.so.0.*
-%{_datadir}/terminfo/x/xterm-ghostty
+%{_datadir}/pkgconfig/libghostty-vt.pc
+%{_datadir}/pkgconfig/libghostty-vt-static.pc
 %if 0%{?fedora} < 42
 %{_datadir}/terminfo/g/ghostty
 %endif
