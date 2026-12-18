@@ -1,4 +1,4 @@
-%global install_dir %{_prefix}/lib/ardia
+%global install_dir %{_libdir}/ardia
 
 Name:           ardia
 Version:        0.2.51
@@ -15,18 +15,20 @@ Source2:        https://raw.githubusercontent.com/ardia-browser/ardia/v%{version
 
 ExclusiveArch:  x86_64
 
+BuildRequires:  desktop-file-utils
+
 # Prebuilt Chromium bundle: no debug info is shipped for it.
 %global debug_package %{nil}
 
 # Bundled libraries carry $ORIGIN RPATHs, which check-rpaths would reject.
-%define __brp_check_rpaths %{nil}
+%global __brp_check_rpaths %{nil}
 
 # Keep the payload byte-identical to upstream's signed build (it ships a
 # separate symbols archive): do not strip the bundled binaries/archives.
-%define __brp_strip %{nil}
-%define __brp_strip_comment_note %{nil}
-%define __brp_strip_lto %{nil}
-%define __brp_strip_static_archive %{nil}
+%global __brp_strip %{nil}
+%global __brp_strip_comment_note %{nil}
+%global __brp_strip_lto %{nil}
+%global __brp_strip_static_archive %{nil}
 
 # Sonames of the bundled libraries are not meant to satisfy other packages.
 %global __provides_exclude_from ^%{install_dir}/.*$
@@ -36,8 +38,9 @@ ExclusiveArch:  x86_64
 %global __requires_exclude ^libQt[56](Core|Gui|Widgets)\.so\..*$
 
 Requires:       ca-certificates
-Requires:       curl
+Requires:       (curl or curl-minimal)
 Requires:       gtk3
+Requires:       hicolor-icon-theme
 Requires:       liberation-fonts
 Requires:       libsecret
 Requires:       libXcomposite
@@ -48,13 +51,14 @@ Requires:       libXrandr
 Requires:       libXt
 Requires:       mesa-libEGL
 Requires:       mesa-libGL
+Requires:       polkit
 Requires:       xdg-utils
 
 Provides:       webclient
 
 %description
 Ardia is a Chromium-based web browser that brings Arc's sidebar and Dia's
-polish to Linux. It features workspaces, split view, built-in uBlock Origin,
+polish to Linux. It features spaces, split view, built-in ad blocking,
 and a CLI for driving the browser from your own agents.
 
 %prep
@@ -63,19 +67,34 @@ and a CLI for driving the browser from your own agents.
 %build
 # Prebuilt binary bundle — nothing to compile.
 
+%check
+desktop-file-validate share/applications/ardia*.desktop
+
 %install
 ./install.sh --prefix %{_prefix} --destdir %{buildroot}
+
+# Upstream's installer stages to $prefix/lib; Fedora wants arch-dependent
+# files in the 64-bit library directory.
+install -d %{buildroot}%{_libdir}
+mv %{buildroot}%{_prefix}/lib/ardia %{buildroot}%{install_dir}
 
 # Ship a symlink launcher (like upstream's own RPM) instead of the wrapper
 # script install.sh generates.
 rm -f %{buildroot}%{_bindir}/ardia
-ln -s ../lib/ardia/ardia-launch %{buildroot}%{_bindir}/ardia
+ln -s ../%{_lib}/ardia/ardia-launch %{buildroot}%{_bindir}/ardia
 
 # Tell the browser it is managed by the system package manager.
 echo rpm > %{buildroot}%{install_dir}/package-manager
 
-# Chromium's setuid sandbox helper, used when user namespaces are restricted.
-chmod 4755 %{buildroot}%{install_dir}/chrome-sandbox
+# Fedora relies on unprivileged user namespaces, enabled by default, for
+# Chromium's sandbox instead of a setuid helper, so chrome-sandbox stays
+# unprivileged, as in Fedora's own chromium package.
+
+# Install the desktop entries with desktop-file-install so they are
+# validated and use a command name instead of an absolute Exec path.
+rm -f %{buildroot}%{_datadir}/applications/ardia*.desktop
+desktop-file-install --dir %{buildroot}%{_datadir}/applications \
+    share/applications/ardia*.desktop
 
 # Updates must come from dnf, not from a passwordless self-updater, so drop
 # the policy action that would let the browser run its updater as root.
@@ -86,6 +105,7 @@ install -Dpm0644 %{SOURCE1} %{buildroot}%{_licensedir}/ardia/LICENSE
 install -Dpm0644 %{SOURCE2} %{buildroot}%{_licensedir}/ardia/NOTICE
 
 %files
+%dir %{_licensedir}/ardia
 %license %{_licensedir}/ardia/LICENSE
 %license %{_licensedir}/ardia/NOTICE
 %{_bindir}/ardia
