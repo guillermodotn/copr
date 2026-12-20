@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["regex"],
+  "regexManagers": [
+    {
+      "fileMatch": ["^zen-browser/zen-browser\\.spec$"],
+      "matchStrings": ["^Version:\\s+(?<currentValue>.*)$"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "zen-browser/desktop",
+      "versioningTemplate": "loose"
+    }
+  ]
+}
