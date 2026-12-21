@@ -2,7 +2,7 @@
 
 Name:           zen-browser
 # renovate: datasource=github-releases depName=zen-browser/desktop versioning=loose
-Version:        1.27b
+Version:        1.27.1b
 Release:        1%{?dist}
 Summary:        Firefox-based browser focused on privacy and productivity
 
