@@ -1,6 +1,7 @@
 %global install_dir /opt/zen-browser
 
 Name:           zen-browser
+# renovate: datasource=github-releases depName=zen-browser/desktop versioning=loose
 Version:        1.27b
 Release:        1%{?dist}
 Summary:        Firefox-based browser focused on privacy and productivity

@@ -1,6 +1,7 @@
 %global install_dir %{_libdir}/ardia
 
 Name:           ardia
+# renovate: datasource=github-releases depName=ardia-browser/ardia versioning=semver extractVersion=^v(?<version>.*)$
 Version:        0.2.51
 Release:        1%{?dist}
 Summary:        Chromium-based web browser with a sidebar and built-in ad blocking

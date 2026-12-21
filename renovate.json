@@ -1,21 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "enabledManagers": ["regex"],
-  "regexManagers": [
+  "extends": ["config:recommended"],
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
     {
-      "fileMatch": ["^zen-browser/zen-browser\\.spec$"],
-      "matchStrings": ["^Version:\\s+(?<currentValue>.*)$"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "zen-browser/desktop",
-      "versioningTemplate": "loose"
-    },
-    {
-      "fileMatch": ["^ardia/ardia\\.spec$"],
-      "matchStrings": ["^Version:\\s+(?<currentValue>.*)$"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "ardia-browser/ardia",
-      "versioningTemplate": "loose",
-      "extractVersionTemplate": "^v(?<version>.*)$"
+      "customType": "regex",
+      "description": "Track upstream versions in RPM spec files annotated with a # renovate: comment",
+      "managerFilePatterns": ["*/*.spec"],
+      "matchStrings": [
+        "#\\s*renovate:\\s+datasource=(?<datasource>[a-z-]+)\\s+depName=(?<depName>[^ \\n\\r]+)\\s+versioning=(?<versioning>[a-z-]+)(?:\\s+extractVersion=(?<extractVersion>[^ \\n\\r]+))?\\r?\\nVersion:[ \\t]+(?<currentValue>\\S+)"
+      ]
     }
   ],
   "packageRules": [
