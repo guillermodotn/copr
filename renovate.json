@@ -8,6 +8,21 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "zen-browser/desktop",
       "versioningTemplate": "loose"
+    },
+    {
+      "fileMatch": ["^ardia/ardia\\.spec$"],
+      "matchStrings": ["^Version:\\s+(?<currentValue>.*)$"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "ardia-browser/ardia",
+      "versioningTemplate": "loose",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Ardia: only stable X.Y.Z releases, never *-nightly.* tags",
+      "matchDepNames": ["ardia-browser/ardia"],
+      "allowedVersions": "/^[0-9]+\\.[0-9]+\\.[0-9]+$/"
     }
   ]
 }
