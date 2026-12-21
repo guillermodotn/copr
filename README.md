@@ -4,6 +4,7 @@ RPM spec files for Fedora COPR packages.
 
 | Package | Status | Upstream |
 |---------|--------|----------|
+| ardia | [![Copr build status](https://copr.fedorainfracloud.org/coprs/guillermodotn/ardia-browser/package/ardia-browser/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/guillermodotn/ardia-browser/package/ardia-browser/) | [ardia-browser/ardia](https://github.com/ardia-browser/ardia) |
 | cliphist | [![Copr build status](https://copr.fedorainfracloud.org/coprs/guillermodotn/cliphist/package/cliphist/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/guillermodotn/cliphist/package/cliphist/) | [sentriz/cliphist](https://github.com/sentriz/cliphist) |
 | cmark-gfm | [![Copr build status](https://copr.fedorainfracloud.org/coprs/guillermodotn/mdpeek/package/cmark-gfm/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/guillermodotn/mdpeek/package/cmark-gfm/) | [github/cmark-gfm](https://github.com/github/cmark-gfm) |
 | flagconf | [![Copr build status](https://copr.fedorainfracloud.org/coprs/guillermodotn/flagconf/package/flagconf/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/guillermodotn/flagconf/package/flagconf/) | [sentriz/flagconf](https://github.com/sentriz/flagconf) |
